@@ -30,7 +30,7 @@ The example above defines an index by name over the table of students. Note, how
 avg_grade :: Student -> Double
 avg_grade s = fromIntegral (sum (grades s)) / fromIntegral (length (grades s))
 
-students_avg_grade :: Index Student String
+students_avg_grade :: Index Student Double
 students_avg_grade = index students "avg_grade" avg_grade
 ```
 
@@ -40,4 +40,19 @@ students :: Table Student
 students = table "students"
            `withIndex` students_name
            `withIndex` students_avg_grade
+```
+
+It is possible to index a single record with more than one value. For instance, if we want to get all students who ever got a grade 5 we should use the index:
+```haskell
+students_grade :: Index Student Int
+students_grade = listIndex students "grade" grades
+```
+Here function `listIndex` expects in the third argument a function of type `Student -> [Int]` and indexes every record under any of the values in the result list. Similarly you can use `maybeIndex` if you want to put only some records in the index:
+```haskell
+maybeHead :: [a] -> Maybe a
+maybeHead []    = Nothing
+maybeHead (x:_) = Just x
+
+students_first_grade :: Index Student Int
+students_first_grade = maybeIndex students "grade" (maybeHead . grades)
 ```
