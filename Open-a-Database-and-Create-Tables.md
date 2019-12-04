@@ -34,8 +34,6 @@ main = do db <- openDB "student_database.db"
 
 Using `createTable` creates the table in the database, but fails if a table with that name already exists. If you want to create a table only if it is not created yet then use `tryCreateTable` instead. Creating a table automatically creates all associated indices as well.
 
-Function `runDaison` starts the transaction in which the table creation should happen. The first argument is the database and second is either `ReadOnlyMode` or `ReadWriteMode`. The SQLite backend allows multiple readers but only a single writer. This means that `ReadWriteMode` should be used only if the transaction involves changes in the database; for all other cases use `ReadOnlyMode` to allow for concurrent access.
-
 After a table is created you can rename it:
 ```haskell
 runDaison db ReadWriteMode $ do
