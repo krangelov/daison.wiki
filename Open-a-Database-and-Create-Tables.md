@@ -30,3 +30,5 @@ main = do db <- openDB "student_database.db"
           createTable students
           closeDB db
 ```
+
+Using `createTable` creates the table in the database, but fails if a table with that name is already created. If you want to create a table only if it is not created yet then use `tryCreateTable` instead. Creating a table automatically creates all associated indices as well.
