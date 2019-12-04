@@ -1,5 +1,3 @@
-# Defining a Table
-
 Before you define a table in Daison you first need to declare the necessary Haskell data types, for example:
 ```haskell
 data Student
