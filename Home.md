@@ -35,8 +35,11 @@ students_name = index students "name" name
 ```
 The example above defines an index by name over the table of students. Note, however, that `name` is nothing else but a record selector, i.e. a function from `Student` to `String`. In principle we could use any function, for instance indexing over the average grade would look like this:
 ```haskell
+avg_grade :: Student -> Double
+avg_grade s = fromIntegral (sum (grades s)) / fromIntegral (length (grades s))
+
 students_avg_grade :: Index Student String
-students_avg_grade = index students "avg_grade" (\s -> sum (grades s) / length (grades s))
+students_avg_grade = index students "avg_grade" avg_grade
 ```
 
 The above definitions defined the indices, but they would not be populated unless if you explicitly ask for that in the table definition:
