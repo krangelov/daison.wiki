@@ -52,3 +52,5 @@ where
   modify = ...
 ```
 Here you need the definitions of two tables `foo :: Table a` and `bar :: Table b`, and a function `modify :: a -> b`.
+
+Finally if you want to remove a table just use `dropTable` or `tryDropTable`.
