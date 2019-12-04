@@ -12,6 +12,9 @@ TODO...
 
 # Select
 
+```haskell
+select :: Query a -> Daison [a]
+```
 TODO...
 
 # Update
