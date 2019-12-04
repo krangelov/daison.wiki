@@ -1,3 +1,32 @@
-Daison is a database library where instead of the usual SQL language, we use the Haskell language itself. There is no hidden translation to SQL, all the queries are compiled and executed directly in Haskell. The backend for the library is [SQLite](https://www.sqlite.org/index.html) but we have removed the SQL interpreter and replaced it with a native Haskell DSL. 
+Open and closing a database is simply:
+```haskell
+main = do db <- openDB "student_database.db"
+          closeDB db
+```
+If a file with that name does not exist then a new database with that name will be created. The new database will not have any tables by default. You have to ask for the creation of each table separately. For example:
+```haskell
+data Student
+  = Student 
+     { name   :: String
+     , code   :: Int
+     , grades :: [Int]
+     }
 
-One advantage of this is that we can store native Haskell data types in the database without conversion to table columns and vice versa.
+avg_grade :: Student -> Double
+avg_grade s = fromIntegral (sum (grades s)) / fromIntegral (length (grades s))
+
+students :: Table Student
+students = table "students"
+           `withIndex` students_name
+           `withIndex` students_avg_grade
+
+students_name :: Index Student String
+students_name = index students "name" name
+
+students_avg_grade :: Index Student String
+students_avg_grade = index students "avg_grade" avg_grade
+
+main = do db <- openDB "student_database.db"
+          createTable students
+          closeDB db
+```
