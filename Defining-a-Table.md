@@ -54,5 +54,5 @@ maybeHead []    = Nothing
 maybeHead (x:_) = Just x
 
 students_first_grade :: Index Student Int
-students_first_grade = maybeIndex students "grade" (maybeHead . grades)
+students_first_grade = maybeIndex students "first_grade" (maybeHead . grades)
 ```
