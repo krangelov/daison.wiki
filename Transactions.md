@@ -1,5 +1,5 @@
 In order to anything with a Daison database, you first need to start a transaction. The SQLite backend supports multiple readers/single writer access. Correspondingly there are read-only and read-write transactions. This is reflected with the `AccessMode` data type:
-```
+```haskell
 data AccessMode = ReadWriteMode | ReadOnlyMode
 ```
 
